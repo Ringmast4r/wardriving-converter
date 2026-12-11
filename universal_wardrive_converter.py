@@ -215,10 +215,12 @@ class WardriveConverter:
                 # WiGLE CSVs have comments at the top
                 lines = f.readlines()
 
-                # Find the header line (first non-comment line)
+                # Find the header line (first non-comment line).
+                # The WiGLE app writes one line about itself and the phone above the
+                # column names ("WigleWifi-1.4,appRelease=...,model=..."): skip that too.
                 header_idx = 0
                 for i, line in enumerate(lines):
-                    if not line.startswith('#'):
+                    if not line.startswith('#') and not line.startswith('WigleWifi-'):
                         header_idx = i
                         break
 
@@ -354,8 +356,10 @@ class WardriveConverter:
                     if alt is not None and alt.text:
                         data['altitude'] = alt.text
 
-                # Signal strength
-                signal = network.find('.//max-signal-dbm')
+                # Signal strength (Kismet spells this tag with underscores)
+                signal = network.find('.//max_signal_dbm')
+                if signal is None:
+                    signal = network.find('.//max-signal-dbm')
                 if signal is not None and signal.text:
                     data['signal'] = signal.text
 
@@ -503,6 +507,10 @@ class WardriveConverter:
         # Auto-generate output filename
         if not output_file:
             output_file = str(Path(input_file).with_suffix('.csv'))
+            # A .csv going in would be written over by its own conversion:
+            # give the converted copy a name of its own instead
+            if os.path.abspath(output_file) == os.path.abspath(input_file):
+                output_file = str(Path(input_file).with_name(Path(input_file).stem + '_converted.csv'))
 
         print("=" * 70)
         print("  UNIVERSAL WARDRIVING FILE CONVERTER")
