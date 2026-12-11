@@ -1,0 +1,132 @@
+{
+ "command": "python universal_wardrive_converter.py --folder wardrives --merge",
+ "python": "3.13.17",
+ "system": "win32",
+ "seconds": 17.8,
+ "files": [
+  {
+   "name": "fairground.kml",
+   "bytes": 12780214,
+   "networks": 45000,
+   "filled": {
+    "ssid": 38716,
+    "bssid": 45000,
+    "latitude": 45000,
+    "longitude": 45000,
+    "altitude": 45000,
+    "signal": 45000,
+    "channel": 45000,
+    "encryption": 45000,
+    "type": 45000,
+    "timestamp": 45000,
+    "first_seen": 0
+   }
+  },
+  {
+   "name": "Kismet-big-top.netxml",
+   "bytes": 45960620,
+   "networks": 20000,
+   "filled": {
+    "ssid": 17219,
+    "bssid": 20000,
+    "latitude": 20000,
+    "longitude": 20000,
+    "altitude": 20000,
+    "signal": 20000,
+    "channel": 20000,
+    "encryption": 20000,
+    "type": 0,
+    "timestamp": 0,
+    "first_seen": 0
+   }
+  },
+  {
+   "name": "parade-route.kmz",
+   "bytes": 827124,
+   "networks": 25000,
+   "filled": {
+    "ssid": 21479,
+    "bssid": 25000,
+    "latitude": 25000,
+    "longitude": 25000,
+    "altitude": 25000,
+    "signal": 25000,
+    "channel": 25000,
+    "encryption": 25000,
+    "type": 25000,
+    "timestamp": 25000,
+    "first_seen": 0
+   }
+  },
+  {
+   "name": "sideshow-survey.csv",
+   "bytes": 2669970,
+   "networks": 30000,
+   "filled": {
+    "ssid": 25893,
+    "bssid": 30000,
+    "latitude": 30000,
+    "longitude": 30000,
+    "altitude": 0,
+    "signal": 30000,
+    "channel": 30000,
+    "encryption": 30000,
+    "type": 0,
+    "timestamp": 30000,
+    "first_seen": 0
+   }
+  },
+  {
+   "name": "ticket-booth.txt",
+   "bytes": 1789096,
+   "networks": 40000,
+   "filled": {
+    "ssid": 0,
+    "bssid": 40000,
+    "latitude": 40000,
+    "longitude": 40000,
+    "altitude": 0,
+    "signal": 40000,
+    "channel": 40000,
+    "encryption": 0,
+    "type": 0,
+    "timestamp": 0,
+    "first_seen": 0
+   }
+  },
+  {
+   "name": "WigleWifi_midway.csv",
+   "bytes": 10445041,
+   "networks": 90000,
+   "filled": {
+    "ssid": 77300,
+    "bssid": 90000,
+    "latitude": 90000,
+    "longitude": 90000,
+    "altitude": 90000,
+    "signal": 90000,
+    "channel": 90000,
+    "encryption": 90000,
+    "type": 90000,
+    "timestamp": 90000,
+    "first_seen": 90000
+   }
+  }
+ ],
+ "bytes_in": 74472065,
+ "networks": 250000,
+ "columns": [
+  "ssid",
+  "bssid",
+  "latitude",
+  "longitude",
+  "altitude",
+  "signal",
+  "channel",
+  "encryption",
+  "type",
+  "timestamp",
+  "first_seen"
+ ],
+ "bytes_out": 24856170
+}

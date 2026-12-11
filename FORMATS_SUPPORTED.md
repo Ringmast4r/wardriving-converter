@@ -4,7 +4,7 @@
 
 ✅ **FULLY IMPLEMENTED:**
 - ✅ WiGLE WiFi Wardriving (.csv)
-- ✅ Kismet (.csv, .xml, .netxml, .gpsxml)
+- ✅ Kismet (.csv, .xml, .netxml)
 - ✅ G-Mon (.kml, .txt)
 - ✅ inSSIDer (.kml)
 - ✅ Kismac (.kml, text)
@@ -20,6 +20,7 @@
 - ⚙️ Any tab/comma/space-delimited text with SSID/BSSID/GPS data
 
 🔧 **PLANNED ADDITIONS:**
+- Kismet (.gpsxml)
 - NetStumbler (.ns1 native format)
 - MacStumbler (plist XML format)
 - Kismac (.kismac native format)
@@ -34,10 +35,13 @@
 
 **Sample Structure:**
 ```csv
-# WiGLE WiFi Wardriving
-MAC,SSID,AuthMode,FirstSeen,Channel,RSSI,CurrentLatitude,CurrentLongitude
-AA:BB:CC:DD:EE:01,MyNetwork,WPA2,2024-11-07,6,-65,38.8977,-77.0365
+WigleWifi-1.4,appRelease=2.80,model=...,release=...,device=...,display=...,board=...,brand=...
+MAC,SSID,AuthMode,FirstSeen,Channel,RSSI,CurrentLatitude,CurrentLongitude,AltitudeMeters,AccuracyMeters,Type
+02:00:00:00:00:01,MyNetwork,[WPA2-PSK-CCMP][ESS],2024-11-07 21:00:00,6,-65,38.8977,-77.0365,12.0,4.5,WIFI
 ```
+
+The first line is the one the WiGLE app writes about itself and the phone. It is skipped, and so are lines that start with `#`.
+An export that starts straight with the column names works too.
 
 **Fields Extracted:**
 - MAC → bssid
@@ -85,9 +89,10 @@ Network,ESSID,BSSID,Channel,Encryption,MaxRate,GPSBestLat,GPSBestLon
 ```
 
 **Fields Extracted:**
-- Full XML parsing with GPS coordinates
-- Signal strength, encryption, channel data
-- Multiple SSID support
+- essid → ssid, BSSID → bssid, channel → channel
+- The first encryption line → encryption
+- max_signal_dbm → signal
+- avg-lat, avg-lon, avg-alt → latitude, longitude, altitude
 
 ---
 
@@ -208,7 +213,7 @@ If the format can't be determined, it falls back to a **generic text parser** th
 
 - ✅ No size limits (unlike online converters)
 - ✅ Progress indicators every 1000 records
-- ✅ Memory-efficient streaming parsing
+- Each file is read into memory whole, so the limit is your RAM
 - ✅ Handles files with 100,000+ networks
 
 ---
@@ -226,14 +231,11 @@ Most text-based formats already work with the generic parser!
 
 ## Testing
 
-Test files included:
-- `test_sample.kml` - KML format test
-- `test_wigle.csv` - WiGLE CSV test
-- `test_kismet.csv` - Kismet CSV test
+No test files are kept in the repository. `tools/readme/make_samples.py` writes a made-up drive, one file in each format:
 
-Run tests:
 ```bash
-python universal_wardrive_converter.py test_sample.kml
-python universal_wardrive_converter.py test_wigle.csv
-python universal_wardrive_converter.py test_kismet.csv
+python tools/readme/make_samples.py ./wardrives --small
+python universal_wardrive_converter.py --folder ./wardrives --merge
 ```
+
+`python tools/readme/record_run.py` does the same with 250,000 networks and checks that every one of them arrives in the merged CSV.

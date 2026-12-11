@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wardriving // Converter: the README tiles</title>
+<!-- One tile for each thing the converter does, and the strip at the foot. capture_tiles.py photographs them at 2x on a
+     transparent page. Nothing in the windows is typed here by hand:
+       run.tsv            one real run of the converter on the made-up drive, written by record_run.py. A window shows the lines
+                          between data-from and data-to, or the lines that match data-only
+       run.json           the numbers of that run (files, networks, megabytes, seconds): the chips read them
+       merged-head.csv    the first two networks of each file, as they stand in the merged CSV
+       peek.json          the first network of each file, as the app wrote it
+       fill({...})        capture_tiles.py hands over two more things it reads from the repository: the import lines at the top
+                          of universal_wardrive_converter.py, and the menu of "Wardriving Converter.bat" for this folder -->
+<style>
+  @font-face { font-family: 'Cinzel Decorative'; font-weight: 700; src: url(vendor/fonts/CinzelDecorative-Bold.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 400; src: url(vendor/fonts/DMMono-Regular.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 500; src: url(vendor/fonts/DMMono-Medium.ttf); }
+  :root { --accent: #80246C; --lit: #e657c9; --hot: #f08bd9; --ink: #f7eef5; --soft: #cdb8c8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px; width: 1240px; background: #000; color: var(--ink); font: 400 16px/1.6 'DM Mono', monospace; display: grid; gap: 24px; }
+  .tile { position: relative; width: 1200px; height: 400px; overflow: hidden; border-radius: 26px; border: 1.5px solid rgba(230,87,201,.40);
+    background: radial-gradient(620px 300px at var(--gx, 70%) 74%, rgba(190,54,160,.36), transparent 72%), linear-gradient(180deg, #08050a 0%, #170a16 62%, #0a060b 100%); }
+  .tile canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .text { position: absolute; left: 50px; top: 0; bottom: 0; width: 478px; display: flex; flex-direction: column; justify-content: center; z-index: 3; }
+  .flip .text { left: auto; right: 44px; }
+  .no { font-weight: 500; font-size: 14px; line-height: 1; letter-spacing: .20em; color: var(--hot); }
+  .no b { font-weight: 500; color: var(--soft); padding: 0 .15em; }
+  h3 { margin: 16px 0 14px; font: 700 35px/1.10 'Cinzel Decorative', serif; letter-spacing: .01em; color: #fff; text-shadow: 0 0 26px rgba(230,87,201,.70), 0 2px 0 rgba(0,0,0,.5); }
+  p { margin: 0; color: var(--soft); font-size: 15.5px; line-height: 1.58; letter-spacing: -.012em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chips span { font-weight: 500; font-size: 13px; line-height: 1; padding: 8px 11px; border-radius: 7px; color: #ffd9f6; background: rgba(128,36,108,.34); border: 1px solid rgba(230,87,201,.66); white-space: nowrap; }
+  .stage { position: absolute; right: 22px; top: 0; bottom: 0; width: 640px; perspective: 1500px; perspective-origin: 50% 45%; z-index: 2; }
+  .flip .stage { right: auto; left: 22px; }
+  .win { position: absolute; border-radius: 12px; overflow: hidden; background: #0b070c; transform: rotateX(4deg) rotateY(-11deg);
+    box-shadow: 0 0 0 1.5px rgba(236,130,214,.40), 0 44px 50px -22px #000, 0 0 90px -14px rgba(230,87,201,.66); }
+  .flip .win { transform: rotateX(4deg) rotateY(11deg); }
+  .bar { height: 28px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: linear-gradient(180deg, #2a1428, #180b17); border-bottom: 1px solid rgba(236,130,214,.20); }
+  .bar i { width: 9px; height: 9px; border-radius: 50%; background: #4a2845; flex: none; }
+  .bar i:first-child { background: var(--lit); box-shadow: 0 0 7px var(--lit); }
+  .bar span { margin-left: 8px; font-weight: 500; font-size: 11.5px; line-height: 1; color: #d9a8cf; white-space: nowrap; }
+  pre { margin: 0; padding: 12px 14px 14px; font: 400 11.2px/1.50 'DM Mono', monospace; color: #f0e4ed; white-space: pre; overflow: hidden; }
+  pre.wrap { white-space: pre-wrap; word-break: break-all; }
+  pre u { text-decoration: none; color: var(--hot); }
+  pre b { font-weight: 500; color: #fff; }
+  pre s { text-decoration: none; color: #6ee79a; }
+  pre em { font-style: normal; color: #ff8a7a; }
+  pre i { font-style: normal; color: #8d7587; }
+  .grid { display: grid; grid-template-columns: 92px 1fr 1fr 1fr; padding: 10px 14px 12px; font-size: 11px; line-height: 1; }
+  .grid > * { padding: 6.4px 8px 6.4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-bottom: 1px solid rgba(236,130,214,.10); color: #f0e4ed; }
+  .grid > .h { font-weight: 500; color: var(--hot); border-bottom-color: rgba(236,130,214,.34); }
+  .grid > .k { font-weight: 500; color: #d9a8cf; }
+  .grid > .none { color: #6f5a6b; }
+  .grid > :nth-last-child(-n+4) { border-bottom: 0; }
+  .win::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.09), transparent 32%); pointer-events: none; }
+  .foot { position: relative; width: 1200px; height: 190px; overflow: hidden; border-radius: 26px; border: 1.5px solid rgba(230,87,201,.40);
+    background: radial-gradient(520px 170px at 24% 82%, rgba(190,54,160,.42), transparent 72%), linear-gradient(180deg, #08050a 0%, #170a16 70%, #0a060b 100%); }
+  .foot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .foot img { position: absolute; left: 150px; top: 14px; height: 162px; z-index: 2; }
+  .foot div { position: absolute; left: 486px; right: 40px; top: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; }
+  .foot strong { font: 700 32px/1 'Cinzel Decorative', serif; letter-spacing: .03em; color: #fff; text-shadow: 0 0 24px rgba(230,87,201,.80); white-space: nowrap; }
+  .foot strong em { font-style: normal; color: var(--hot); padding: 0 .1em; }
+  .foot small { margin-top: 17px; font-weight: 500; font-size: 13px; line-height: 1; letter-spacing: .15em; text-transform: uppercase; color: var(--soft); white-space: nowrap; }
+  .foot small em { font-style: normal; color: var(--hot); padding: 0 .35em; }
+</style>
+</head>
+<body>
+
+<section class="tile" id="tile-formats">
+  <div class="text">
+    <div class="no">01 <b>//</b> any_format_in</div>
+    <h3>It works out what each file is</h3>
+    <p>A drive leaves files in whatever format the app of the day writes. Point the converter at the folder: it looks at the name and the first lines of each file, picks the reader for it, and says what it found.</p>
+    <div class="chips"><span id="n-files"></span><span id="n-kinds"></span><span id="n-in"></span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 26px; top: 22px; width: 596px"><div class="bar"><i></i><i></i><i></i><span class="cmd"></span></div><pre data-only="^\[\d+/\d+\] Processing: |^\[\*\] Detected format: |^\[\+\] Added " style="font-size: 10.8px; line-height: 1.47"></pre></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-ten-columns">
+  <div class="text">
+    <div class="no">02 <b>//</b> one_format_out</div>
+    <h3>Ten columns, always in this order</h3>
+    <p>Whatever came in, the same ten columns go out. Values are copied as the app wrote them. What a reader does not find stays empty, and anything extra goes into columns after the ten.</p>
+    <div class="chips"><span>10 columns</span><span>the same order every time</span><span>extras kept</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 14px; top: 30px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>merged_all.csv, one network from three of the files</span></div><div class="grid" id="columns"></div></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-merge">
+  <div class="text">
+    <div class="no">03 <b>//</b> merge</div>
+    <h3>A whole folder into one file</h3>
+    <p>With <b style="color:#fff;font-weight:500">--merge</b> every network from every file lands in one master CSV. Without it each file gets a CSV of its own. <b style="color:#fff;font-weight:500">--recursive</b> takes the subfolders along.</p>
+    <div class="chips"><span id="n-networks"></span><span id="n-out"></span><span id="n-seconds"></span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 22px; top: 16px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>the end of the same run</span></div><pre id="merge" class="wrap" style="font-size: 10.4px; line-height: 1.44"></pre></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-kismet">
+  <div class="text">
+    <div class="no">04 <b>//</b> what_it_keeps</div>
+    <h3 id="kismet-title"></h3>
+    <p>Kismet's .netxml log spends dozens of lines on every network. The converter keeps the name, the address, the channel, the first encryption line, the strongest signal and the average position.</p>
+    <div class="chips"><span id="n-lines"></span><span>1 row out</span><span>.netxml</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 14px; top: 14px; width: 604px; filter: brightness(.86)"><div class="bar"><i></i><i></i><i></i><span>Kismet-big-top.netxml, the lines it reads from the first network</span></div><pre id="netxml" style="font-size: 10.4px; line-height: 1.46"></pre></div>
+    <div class="win" style="left: 30px; top: 276px; width: 596px"><div class="bar"><i></i><i></i><i></i><span>merged_all.csv, the same network</span></div><pre id="netxml-row" style="font-size: 10.6px"></pre></div>
+  </div>
+</section>
+
+<section class="tile" id="tile-launcher">
+  <div class="text">
+    <div class="no">05 <b>//</b> drag_and_drop</div>
+    <h3>Drag the folder in</h3>
+    <p>On Windows, double-click the launcher, drag a folder into the window and pick 2. On Linux and macOS, hand the folder to convert.sh and it asks much the same. Each run gets its own dated folder in conversion_vault.</p>
+    <div class="chips"><span>Wardriving Converter.bat</span><span>convert.sh</span><span>conversion_vault</span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 22px; top: 18px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>Wardriving Converter.bat</span></div><pre id="launcher" style="font-size: 10.6px; line-height: 1.44"></pre></div>
+  </div>
+</section>
+
+<section class="tile flip" id="tile-offline">
+  <div class="text">
+    <div class="no">06 <b>//</b> offline</div>
+    <h3>Nothing leaves the laptop</h3>
+    <p>Online converters want the file uploaded and stop at a size limit. This is one Python file that reads from your disk and writes to your disk. It imports nothing that can open a network connection.</p>
+    <div class="chips"><span>Python 3</span><span>0 packages to install</span><span id="n-source"></span></div>
+  </div>
+  <div class="stage">
+    <div class="win" style="left: 14px; top: 62px; width: 604px"><div class="bar"><i></i><i></i><i></i><span>universal_wardrive_converter.py, every import in it</span></div><pre id="imports" style="font-size: 12px; line-height: 1.62"></pre></div>
+  </div>
+</section>
+
+<section class="foot" id="foot">
+  <img id="cut" alt="">
+  <div><strong>Wardriving<em>//</em>Converter</strong><small>Ringmast4r<em>·</em>every drive<em>·</em>one CSV</small></div>
+</section>
+
+<script type="module">
+  import { esc, paint } from './paint.js';
+
+  // the picture behind every tile: the arcs of the Wi-Fi sign, and specks in the air
+  const rand = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  document.querySelectorAll('.tile, .foot').forEach((tile, k) => {
+    const foot = tile.className === 'foot', W = 1200, H = tile.offsetHeight, c = document.createElement('canvas'), x = c.getContext('2d'), r = rand(90 + k * 7);
+    const gx = foot ? 0.24 : tile.classList.contains('flip') ? 0.30 : 0.70;
+    tile.style.setProperty('--gx', gx * 100 + '%');
+    c.width = W * 2; c.height = H * 2; x.scale(2, 2); tile.prepend(c);
+    for (let i = 0; i < 9; i++) {                                   // arcs, one outside the other
+      const s = 70 + i * 62, a = 0.36 * (1 - i / 9) ** 1.3;
+      x.beginPath(); x.arc(W * gx, H * 1.02, s, Math.PI * 1.22, Math.PI * 1.78);
+      x.strokeStyle = `rgba(230,87,201,${a})`; x.lineWidth = 1.6; x.stroke();
+    }
+    for (let i = 0; i < (foot ? 50 : 90); i++) {
+      const px = W * (gx + (r() + r() - 1) * 0.62), py = H * (0.05 + 0.92 * r()), s = 0.6 + 2.2 * r() ** 3, g = x.createRadialGradient(px, py, 0, px, py, s * 3);
+      g.addColorStop(0, `rgba(255,${205 + 40 * r()},250,${0.35 + 0.5 * r()})`); g.addColorStop(0.3, 'rgba(230,87,201,.28)'); g.addColorStop(1, 'rgba(230,87,201,0)'); x.fillStyle = g; x.fillRect(px - 9, py - 9, 18, 18);
+    }
+  });
+
+  const info = await (await fetch('run.json')).json();
+  const run = (await (await fetch('run.tsv')).text()).replace(/\n$/, '').split('\n').map(l => l.slice(l.indexOf('\t') + 1));
+  const peek = await (await fetch('peek.json')).json();
+  const head = (await (await fetch('merged-head.csv')).text()).trim().split('\n');
+  const mb = n => (n / 1048576).toFixed(1) + ' MB', count = n => n.toLocaleString('en-US');
+  const set = (id, text) => { document.getElementById(id).textContent = text; };
+  document.querySelectorAll('.cmd').forEach(s => { s.textContent = info.command; });
+
+  // 01 and the other windows that show lines of the run, coloured but not changed
+  for (const pre of document.querySelectorAll('pre[data-only]')) pre.innerHTML = run.filter(l => new RegExp(pre.dataset.only).test(l)).map(paint).join('\n');
+  set('n-files', info.files.length + ' files'); set('n-kinds', new Set(run.filter(l => /Detected format: /.test(l)).map(l => l.split(': ')[1])).size + ' formats found'); set('n-in', mb(info.bytes_in) + ' in');
+
+  // 02: one network from three of the files, column by column, as it stands in the merged CSV
+  const cells = line => { const out = []; let cur = '', quoted = false; for (const ch of line) { if (ch === '"') quoted = !quoted; else if (ch === ',' && !quoted) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; };
+  const cols = cells(head[0]), rows = head.slice(1).map(cells);
+  const firstOf = file => { const mac = peek[file].join('\n').match(/(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}/)[0].toLowerCase(); return rows.find(r => r[1].toLowerCase() === mac); };
+  const shown = [['WiGLE .csv', 'WigleWifi_midway.csv'], ['Kismet .netxml', 'Kismet-big-top.netxml'], ['.kml', 'fairground.kml']].map(([label, file]) => [label, firstOf(file)]);
+  document.getElementById('columns').innerHTML = '<span class="h">column</span>' + shown.map(s => `<span class="h">from ${s[0]}</span>`).join('') +
+    cols.slice(0, 10).map((c, k) => `<span class="k">${c}</span>` + shown.map(s => s[1][k] ? `<span>${esc(s[1][k])}</span>` : '<span class="none">(empty)</span>').join('')).join('');
+
+  // 03: the end of the run, with the long run of "Wrote ..." lines cut short
+  const from = run.findIndex(l => /BATCH CONVERSION COMPLETE/.test(l)) - 1, tail = run.slice(from), wrote = tail.map((l, i) => /^\[\*\] Wrote /.test(l) ? i : -1).filter(i => i >= 0);
+  const kept = tail.filter((l, i) => !wrote.includes(i) || i < wrote[0] + 3 || i === wrote[wrote.length - 1]);
+  kept.splice(kept.findIndex(l => /^\[\*\] Wrote /.test(l)) + 3, 0, `    ... ${wrote.length - 4} more lines like these ...`);
+  document.getElementById('merge').innerHTML = kept.map(paint).join('\n');
+  set('n-networks', count(info.networks) + ' networks'); set('n-out', mb(info.bytes_out) + ' out'); set('n-seconds', info.seconds + ' seconds');
+
+  // 04: the lines of the first Kismet network that the converter reads, and the row it made of them
+  const net = peek['Kismet-big-top.netxml'], reads = /<essid|<BSSID>|^    <channel>|<encryption>|<max_signal_dbm>|<avg-l|<avg-alt>/;
+  const picked = []; let gap = false, crypt = 0;
+  net.forEach((l, i) => { if (reads.test(l) && !(/<encryption>/.test(l) && crypt++)) { if (gap && picked.length) picked.push('<i>      ...</i>'); picked.push(esc(l).replace(/(&lt;\/?[\w-]+(?: [\w-]+="[^"]*")*>)/g, '<i>$1</i>')); gap = false; } else gap = true; });
+  document.getElementById('netxml').innerHTML = picked.join('\n');
+  document.getElementById('netxml-row').innerHTML = '<u>' + esc(head[0].split(',').slice(0, 10).join(',')) + '</u>\n' + esc(firstOf('Kismet-big-top.netxml').slice(0, 10).join(','));
+  document.getElementById('kismet-title').textContent = `From ${net.length} lines to one row`;
+  set('n-lines', net.length + ' lines in');
+
+  // 05 and 06 come from capture_tiles.py, which reads them from the repository
+  window.fill = d => {
+    document.getElementById('launcher').innerHTML = d.launcher.map(l => esc(l).replace(/^(=+|-+)$/, '<i>$1</i>').replace(/^(\[\d+\])( .*)$/, '<i>$1</i><u>$2</u>').replace(/^(  2\. .*)$/, '<b>$1</b>').replace(/^(Enter choice.*: )(.*)$/, '$1<b>$2</b>')).join('\n');
+    document.getElementById('imports').innerHTML = d.imports.map(l => esc(l).replace(/^(import|from)( )/, '<u>$1</u>$2').replace(/( import | as )/g, '<u>$1</u>')).join('\n');
+    set('n-source', `1 file, ${d.lines} lines`);
+    document.body.dataset.ready = '1';
+  };
+
+  // nothing may be cut off: the capture stops when a text is wider or taller than its window
+  window.tooBig = () => [...document.querySelectorAll('pre')].filter(p => p.scrollWidth > p.clientWidth + 1)
+    .map(p => p.textContent.slice(0, 50) + ': ' + p.scrollWidth + ' > ' + p.clientWidth)
+    .concat([...document.querySelectorAll('.tile .win')].filter(w => w.offsetTop + w.offsetHeight > 392).map(w => w.closest('.tile').id + ': window ends at ' + (w.offsetTop + w.offsetHeight)))
+    .concat([...document.querySelectorAll('.chips')].filter(c => c.closest('.text').scrollHeight > 400).map(c => c.closest('.tile').id + ': the text is too tall'));
+  document.body.dataset.loaded = '1';
+</script>
+</body>
+</html>

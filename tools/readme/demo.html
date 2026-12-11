@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wardriving // Converter: one run, played back</title>
+<!-- capture_demo.py films this page. It plays run.tsv, the recording of one real run of universal_wardrive_converter.py on the
+     made-up drive: show(t) puts on the screen every line that had been printed t seconds after the start, as a terminal
+     would. The command in the first line comes from run.json. Nothing is typed here by hand. -->
+<style>
+  @font-face { font-family: 'DM Mono'; font-weight: 400; src: url(vendor/fonts/DMMono-Regular.ttf); }
+  @font-face { font-family: 'DM Mono'; font-weight: 500; src: url(vendor/fonts/DMMono-Medium.ttf); }
+  html, body { margin: 0; background: #08050a; }
+  .frame { position: relative; width: 1200px; height: 720px; overflow: hidden;
+    background: radial-gradient(900px 420px at 50% 104%, rgba(230,87,201,.26), transparent 70%), linear-gradient(180deg, #08050a 0%, #160a15 70%, #0a060b 100%); }
+  .win { position: absolute; left: 44px; right: 44px; top: 32px; bottom: 32px; border-radius: 14px; overflow: hidden; background: #0b070c;
+    box-shadow: 0 0 0 1.5px rgba(236,130,214,.38), 0 30px 60px -20px #000, 0 0 110px -20px rgba(230,87,201,.55); }
+  .bar { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: linear-gradient(180deg, #2a1428, #180b17); border-bottom: 1px solid rgba(236,130,214,.20); }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; background: #4a2845; flex: none; }
+  .bar i:first-child { background: #e657c9; box-shadow: 0 0 8px #e657c9; }
+  .bar span { margin-left: 10px; font: 500 13px/1 'DM Mono', monospace; color: #d9a8cf; }
+  .bar em { margin-left: auto; font: 500 13px/1 'DM Mono', monospace; font-style: normal; color: #8f6a88; }
+  .screen { position: absolute; left: 0; right: 0; top: 35px; bottom: 0; overflow: hidden; }
+  pre { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 14px 24px 16px; font: 400 15px/21px 'DM Mono', monospace; color: #f0e4ed; white-space: pre; }
+  pre.top { bottom: auto; top: 0; }
+  pre u { text-decoration: none; color: #f08bd9; }
+  pre b { font-weight: 500; color: #fff; }
+  pre s { text-decoration: none; color: #6ee79a; }
+  pre em { font-style: normal; color: #ff8a7a; }
+  pre i { font-style: normal; color: #8d7587; }
+  pre .cursor { display: inline-block; width: 9px; height: 17px; vertical-align: -3px; background: #f08bd9; }
+</style>
+</head>
+<body>
+<div class="frame"><div class="win">
+  <div class="bar"><i></i><i></i><i></i><span id="title"></span><em id="clock"></em></div>
+  <div class="screen"><pre id="out"></pre></div>
+</div></div>
+<script type="module">
+  import { paint } from './paint.js';
+  const info = await (await fetch('run.json')).json();
+  const rows = (await (await fetch('run.tsv')).text()).replace(/\n$/, '').split('\n').map(l => { const i = l.indexOf('\t'); return [+l.slice(0, i), l.slice(i + 1)]; });
+  const out = document.getElementById('out'), screen = out.parentElement, clock = document.getElementById('clock');
+  const prompt = '<u>C:\\drives&gt;</u>';
+  document.getElementById('title').textContent = info.command;
+  window.length = rows[rows.length - 1][0];
+  window.show = t => {
+    const done = t > window.length + 0.3, lines = [prompt + '<b> ' + info.command + '</b>', ...rows.filter(r => r[0] <= t).map(r => paint(r[1]))];
+    if (done) lines.push('', prompt + ' ' + (Math.floor(t * 2) % 2 ? '' : '<span class="cursor"></span>'));
+    else if (Math.floor(t * 2) % 2 === 0) lines.push('<span class="cursor"></span>');
+    else lines.push('');
+    out.innerHTML = lines.join('\n');
+    out.className = out.offsetHeight < screen.clientHeight ? 'top' : '';     // fill from the top, then scroll like a terminal
+    clock.textContent = Math.min(t, window.length).toFixed(1) + ' s';
+  };
+  window.tooWide = () => { window.show(window.length + 1); return out.scrollWidth > out.clientWidth + 1 ? out.scrollWidth + ' > ' + out.clientWidth : ''; };
+  window.show(0);
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

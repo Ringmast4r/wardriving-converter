@@ -1,0 +1,93 @@
+> python universal_wardrive_converter.py --folder wardrives --merge
+======================================================================
+  BATCH FOLDER CONVERSION
+======================================================================
+
+[*] Input folder: wardrives
+[*] Output folder: wardrives\converted
+[*] Merge files: YES
+[*] Recursive scan: NO
+
+[*] Found 6 files to convert
+
+
+[1/6] Processing: fairground.kml
+----------------------------------------------------------------------
+[*] Detecting file format for: wardrives\fairground.kml
+[*] File extension: .kml
+[*] Detected format: kml
+[*] Parsing as KML format
+[*] Found 45000 placemarks
+[*] Normalizing 45000 records to standard format
+[+] Added 45000 records to merged dataset
+
+[2/6] Processing: Kismet-big-top.netxml
+----------------------------------------------------------------------
+[*] Detecting file format for: wardrives\Kismet-big-top.netxml
+[*] File extension: .netxml
+[*] Detected format: kismet_netxml
+[*] Parsing as Kismet NetXML format
+[*] Found 20000 networks
+[*] Normalizing 20000 records to standard format
+[+] Added 20000 records to merged dataset
+
+[3/6] Processing: parade-route.kmz
+----------------------------------------------------------------------
+[*] Detecting file format for: wardrives\parade-route.kmz
+[*] File extension: .kmz
+[*] Detected format: kmz
+[*] Parsing as KMZ format (extracting...)
+[*] Parsing as KML format
+[*] Found 25000 placemarks
+[*] Normalizing 25000 records to standard format
+[+] Added 25000 records to merged dataset
+
+[4/6] Processing: sideshow-survey.csv
+----------------------------------------------------------------------
+[*] Detecting file format for: wardrives\sideshow-survey.csv
+[*] File extension: .csv
+[*] Detected format: kismet_csv
+[*] Parsing as Kismet CSV format
+[*] Parsed 30000 Kismet CSV records
+[*] Normalizing 30000 records to standard format
+[+] Added 30000 records to merged dataset
+
+[5/6] Processing: ticket-booth.txt
+----------------------------------------------------------------------
+[*] Detecting file format for: wardrives\ticket-booth.txt
+[*] File extension: .txt
+[*] Detected format: generic_gps_text
+[*] Parsing as generic text format
+[*] Parsed 40000 text records
+[*] Normalizing 40000 records to standard format
+[+] Added 40000 records to merged dataset
+
+[6/6] Processing: WigleWifi_midway.csv
+----------------------------------------------------------------------
+[*] Detecting file format for: wardrives\WigleWifi_midway.csv
+[*] File extension: .csv
+[*] Detected format: wigle_csv
+[*] Parsing as WiGLE CSV format
+[*] Parsed 90000 WiGLE records
+[*] Normalizing 90000 records to standard format
+[+] Added 90000 records to merged dataset
+
+======================================================================
+  BATCH CONVERSION COMPLETE
+======================================================================
+
+[*] Writing merged dataset: wardrives\converted\merged_all.csv
+[*] Writing 250000 records to: wardrives\converted\merged_all.csv
+[*] Columns: ssid, bssid, latitude, longitude, altitude, signal, channel, encryption, type, timestamp, first_seen
+[*] Wrote 1000/250000 records...
+[*] Wrote 2000/250000 records...
+[*] Wrote 3000/250000 records...
+    ... 246 more lines like these ...
+[*] Wrote 250000/250000 records...
+[+] SUCCESS! 250000 records written
+[+] Output: wardrives\converted\merged_all.csv (23.70 MB)
+
+[+] Successfully converted: 6 files
+
+[+] Output location: wardrives\converted
+======================================================================
